@@ -1,0 +1,431 @@
+.zakat-fitrah-content {
+  --background: linear-gradient(135deg, #f0f7f4 0%, #e8f5e9 100%);
+  --padding: 0;
+}
+
+.content-container {
+  padding: 20px 15px 30px 15px;
+}
+
+// Card Section
+.card-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  border: none;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+  animation: slideInUp 0.4s ease-out;
+  border-left: 5px solid #0f7938;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #0f7938, #1a9a4d, #0f7938);
+    border-radius: 16px 16px 0 0;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f7938;
+  margin: 0 0 18px 0;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background: linear-gradient(135deg, #0f7938, #1a9a4d);
+    border-radius: 2px;
+  }
+}
+
+// Payment Options
+.payment-option {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #f0f0f0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    padding-left: 8px;
+
+    .payment-label {
+      color: #0f7938;
+    }
+  }
+}
+
+.radio-input {
+  display: none;
+}
+
+.payment-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  font-size: 15px;
+  color: #333;
+  margin: 0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.radio-circle {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid #d0d0d0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  background: #ffffff;
+
+  &.checked {
+    border-color: #0f7938;
+    background: linear-gradient(135deg, #0f7938, #1a9a4d);
+    box-shadow: 0 3px 10px rgba(15, 121, 56, 0.2);
+
+    &::after {
+      content: '';
+      width: 7px;
+      height: 11px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+// Input Groups
+.input-group {
+  margin-bottom: 18px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.input-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 10px;
+  padding: 0 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-size: 15px;
+  color: #333;
+  background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  font-weight: 500;
+
+  &:focus {
+    outline: none;
+    border-color: #0f7938;
+    background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+    box-shadow: 0 4px 16px rgba(15, 121, 56, 0.15);
+  }
+
+  &::placeholder {
+    color: #aaa;
+  }
+}
+
+.cari-harga-btn {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(33, 150, 243, 0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(33, 150, 243, 0.35);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.info-text {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  border-radius: 10px;
+  border-left: 4px solid #0f7938;
+  animation: slideInLeft 0.3s ease-out;
+
+  small {
+    color: #2e7d32;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    &::before {
+      content: '✓';
+      font-weight: bold;
+    }
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Zakat Amount
+.zakat-amount {
+  background: linear-gradient(135deg, rgba(15, 121, 56, 0.1) 0%, rgba(26, 154, 77, 0.08) 100%);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(15, 121, 56, 0.15);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(26, 154, 77, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+.amount-text {
+  font-size: 36px;
+  font-weight: 800;
+  color: #0f7938;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+// Button Section
+.button-section {
+  margin: 24px 0 0 0;
+}
+
+.hitung-button {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #0f7938 0%, #1a9a4d 100%);
+  border: none;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 6px 20px rgba(15, 121, 56, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  ion-icon {
+    font-size: 22px;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(15, 121, 56, 0.4);
+    --background: linear-gradient(135deg, #1a9a4d 0%, #0f7938 100%);
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: translateY(-1px);
+  }
+}
+
+// Responsive
+@media (max-width: 576px) {
+  .content-container {
+    padding: 15px 12px 100px 12px;
+  }
+
+  .card-section {
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 14px;
+  }
+
+  .section-title {
+    font-size: 14px;
+    margin-bottom: 14px;
+    gap: 8px;
+
+    &::before {
+      width: 3px;
+      height: 16px;
+    }
+  }
+
+  .payment-label {
+    font-size: 14px;
+  }
+
+  .input-label {
+    font-size: 12px;
+  }
+
+  .form-input {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .amount-text {
+    font-size: 32px;
+  }
+
+  .hitung-button {
+    padding: 14px;
+    font-size: 15px;
+    gap: 8px;
+
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+
+  .cari-harga-btn {
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+  .card-section {
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 769px) {
+  .content-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px 20px 30px 20px;
+  }
+
+  .card-section {
+    padding: 28px;
+    margin-bottom: 24px;
+    border-radius: 18px;
+  }
+
+  .section-title {
+    font-size: 17px;
+  }
+
+  .amount-text {
+    font-size: 40px;
+  }
+
+  .hitung-button {
+    padding: 18px;
+    font-size: 17px;
+    gap: 12px;
+  }
+}

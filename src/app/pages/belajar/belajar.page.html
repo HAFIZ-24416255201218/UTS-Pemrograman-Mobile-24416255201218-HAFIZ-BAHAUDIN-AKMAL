@@ -1,0 +1,41 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Belajar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="belajar-content">
+  <div class="content-container">
+    <div class="header-image">
+      <img src="assets/Belajar.png" alt="Belajar">
+    </div>
+    <div class="header-section">
+      <h2>Ilmu Tentang Zakat</h2>
+      <p>Pelajari berbagai topik seputar zakat dalam Islam</p>
+    </div>
+
+    <div class="topik-list">
+      <div 
+        *ngFor="let topik of topikBelajar"
+        class="topik-card"
+        (click)="openTopik(topik)"
+      >
+        <div class="card-content">
+          <div class="card-icon">
+            <ion-icon [name]="topik.icon"></ion-icon>
+          </div>
+          <div class="card-text">
+            <h3 class="card-title">{{ topik.title }}</h3>
+            <p class="card-description">{{ topik.description }}</p>
+          </div>
+        </div>
+        <div class="card-arrow">
+          <ion-icon name="chevron-forward"></ion-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

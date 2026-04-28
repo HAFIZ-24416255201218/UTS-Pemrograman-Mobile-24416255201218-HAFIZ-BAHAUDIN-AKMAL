@@ -1,0 +1,60 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Pilih zakat</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="kalkulator-content">
+  <!-- Filter Buttons Section -->
+  <div class="filter-container">
+    <div class="filter-buttons">
+      <button 
+        class="filter-btn"
+        [class.active]="selectedCategory === 'fitrah'"
+        (click)="filterByCategory('fitrah')"
+      >
+        <span class="filter-badge fitrah"></span>
+        Zakat Fitrah
+      </button>
+      <button 
+        class="filter-btn"
+        [class.active]="selectedCategory === 'mal'"
+        (click)="filterByCategory('mal')"
+      >
+        <span class="filter-badge mal"></span>
+        Zakat Mal/ Harta
+      </button>
+      <button 
+        class="filter-btn"
+        [class.active]="selectedCategory === 'all'"
+        (click)="filterByCategory('all')"
+      >
+        Semua Zakat
+      </button>
+    </div>
+  </div>
+
+  <!-- Zakat Cards Grid -->
+  <div class="cards-container">
+    <div class="zakat-cards-grid">
+      <div 
+        *ngFor="let zakatType of getFilteredZakat()"
+        class="zakat-card-wrapper"
+      >
+        <div 
+          class="zakat-card"
+          [class.card-fitrah]="zakatType.category === 'fitrah'"
+          [class.card-mal]="zakatType.category === 'mal'"
+          (click)="goToZakatDetail(zakatType)"
+        >
+          <div class="card-label">{{ zakatType.label }}</div>
+          <h3 class="card-title">{{ zakatType.title }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>
+

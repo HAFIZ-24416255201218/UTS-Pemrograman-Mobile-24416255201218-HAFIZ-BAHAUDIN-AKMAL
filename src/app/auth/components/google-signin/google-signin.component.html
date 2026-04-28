@@ -1,0 +1,67 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Login dengan Google</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="google-signin-container">
+    <!-- Web Version - Google Sign-In Button -->
+    <div id="g_id_onload"
+         data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+         data-callback="handleGoogleSignIn">
+    </div>
+    <div class="g_id_signin" data-type="standard"></div>
+
+    <!-- Native Version - Custom Button for Capacitor -->
+    <ion-button 
+      expand="block" 
+      color="primary" 
+      (click)="onNativeGoogleSignIn()"
+      class="ion-margin-top">
+      <ion-icon name="logo-google" slot="start"></ion-icon>
+      Login dengan Google (Native)
+    </ion-button>
+
+    <!-- Divider -->
+    <ion-text color="medium" class="divider-text">
+      <p>atau</p>
+    </ion-text>
+
+    <!-- Link ke Register/Login alternatif -->
+    <ion-button 
+      expand="block" 
+      fill="outline"
+      routerLink="/login">
+      Login dengan Email
+    </ion-button>
+
+    <ion-button 
+      expand="block" 
+      fill="outline"
+      routerLink="/register">
+      Daftar Baru
+    </ion-button>
+  </div>
+</ion-content>
+
+<style>
+  .google-signin-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .divider-text {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 0.9rem;
+  }
+
+  #g_id_onload {
+    margin-bottom: 20px;
+  }
+</style>

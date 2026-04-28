@@ -1,0 +1,40 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/belajar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ topik.title }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="detail-container">
+    <!-- Header Card -->
+    <div class="header-card">
+      <div class="header-icon">
+        <ion-icon [name]="topik.icon"></ion-icon>
+      </div>
+      <h1>{{ topik.title }}</h1>
+      <p class="subtitle">{{ topik.description }}</p>
+    </div>
+
+    <!-- Syarat List -->
+    <div class="syarat-list">
+      <div *ngFor="let syarat of syaratList" class="syarat-item">
+        <div class="syarat-number">{{ syarat.no }}</div>
+        <div class="syarat-content">
+          <h3>{{ syarat.judul }}</h3>
+          <p>{{ syarat.deskripsi }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="button-section">
+      <ion-button expand="block" fill="solid" color="success" (click)="goBack()">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+        Kembali ke Menu Belajar
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

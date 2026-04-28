@@ -1,0 +1,48 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/belajar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ topik.title }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="detail-container">
+    <!-- Header Card -->
+    <div class="header-card">
+      <div class="header-icon">
+        <ion-icon [name]="topik.icon"></ion-icon>
+      </div>
+      <h1>{{ topik.title }}</h1>
+      <p class="subtitle">{{ topik.description }}</p>
+    </div>
+
+    <!-- Jenis List -->
+    <div class="jenis-list">
+      <div *ngFor="let jenis of jenisList" class="jenis-item-card">
+        <h3>{{ jenis.nama }}</h3>
+        <p class="deskripsi">{{ jenis.deskripsi }}</p>
+        
+        <div class="info-badge">
+          <div class="badge-item">
+            <ion-icon name="calculator-outline"></ion-icon>
+            <span>{{ jenis.nisab }}</span>
+          </div>
+          <div class="badge-item">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <span>{{ jenis.waktu }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="button-section">
+      <ion-button expand="block" fill="solid" color="success" (click)="goBack()">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+        Kembali ke Menu Belajar
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

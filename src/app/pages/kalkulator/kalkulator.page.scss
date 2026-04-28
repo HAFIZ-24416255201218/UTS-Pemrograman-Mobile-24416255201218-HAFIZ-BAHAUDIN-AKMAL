@@ -1,0 +1,311 @@
+.kalkulator-content {
+  --background: linear-gradient(135deg, #f0f9f7 0%, #e8f5e9 100%);
+  --padding: 0;
+}
+
+// Filter Container
+.filter-container {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fffe 100%);
+  padding: 16px 15px 20px 15px;
+  border-bottom: 2px solid #1f7a1f;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(31, 122, 31, 0.1);
+  box-sizing: border-box;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0 5px;
+
+  // Hide scrollbar
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: 2px solid #ddd;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #666;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+
+  &:hover {
+    border-color: #1f7a1f;
+    background: rgba(31, 122, 31, 0.05);
+    transform: translateY(-1px);
+  }
+
+  &.active {
+    background: #1f7a1f;
+    border-color: #1f7a1f;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(31, 122, 31, 0.3);
+  }
+
+  .filter-badge {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+    animation: pulse 2s infinite;
+
+    &.fitrah {
+      background: linear-gradient(135deg, #f44336 0%, #e91e63 100%);
+    }
+
+    &.mal {
+      background: linear-gradient(135deg, #2196F3 0%, #1f7a1f 100%);
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+// Cards Container
+.cards-container {
+  padding: 24px 15px calc(30px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.zakat-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.zakat-card-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.zakat-card {
+  width: 100%;
+  max-width: 130px;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #ffffff 0%, #f9fffe 100%);
+  border-radius: 16px;
+  border: 2.5px solid #0d6efd;
+  padding: 20px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at top right, rgba(31, 122, 31, 0.05), transparent);
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    border-color: #1f7a1f;
+
+    .card-title {
+      color: #1f7a1f;
+    }
+  }
+
+  &:active {
+    transform: translateY(-2px) scale(0.98);
+  }
+
+  // Fitrah Card
+  &.card-fitrah {
+    border-color: #f44336;
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+
+    .card-label {
+      color: #f44336;
+      background: rgba(244, 67, 54, 0.1);
+    }
+
+    &:hover {
+      border-color: #d32f2f;
+      box-shadow: 0 8px 24px rgba(244, 67, 54, 0.2);
+    }
+  }
+
+  // Mal Card
+  &.card-mal {
+    border-color: #2196F3;
+    background: linear-gradient(135deg, #f5f9ff 0%, #e3f2fd 100%);
+
+    .card-label {
+      color: #2196F3;
+      background: rgba(33, 150, 243, 0.1);
+    }
+
+    &:hover {
+      border-color: #1976D2;
+      box-shadow: 0 8px 24px rgba(33, 150, 243, 0.2);
+    }
+  }
+}
+
+.card-label {
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.4;
+  word-break: break-word;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+// Tablet Responsive
+@media (max-width: 992px) {
+  .zakat-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .zakat-card {
+    max-width: 120px;
+    padding: 18px 12px;
+  }
+
+  .card-title {
+    font-size: 13px;
+  }
+}
+
+// Mobile Responsive
+@media (max-width: 768px) {
+  .cards-container {
+    padding: 18px 12px 24px;
+  }
+
+  .zakat-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .zakat-card {
+    max-width: 100%;
+    padding: 16px 10px;
+
+    &:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+  }
+
+  .card-title {
+    font-size: 12px;
+  }
+
+  .card-label {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  .filter-btn {
+    padding: 8px 15px;
+    font-size: 12px;
+  }
+}
+
+// Small Mobile
+@media (max-width: 480px) {
+  .cards-container {
+    padding: 14px 10px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .zakat-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .zakat-card {
+    aspect-ratio: auto;
+    min-height: 120px;
+    padding: 14px 10px;
+    border-width: 2px;
+  }
+
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .card-label {
+    font-size: 9px;
+    margin-bottom: 6px;
+    padding: 2px 4px;
+  }
+
+  .filter-btn {
+    padding: 7px 13px;
+    font-size: 11px;
+  }
+}
+
+// Large Desktop
+@media (min-width: 1200px) {
+  .zakat-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .zakat-card {
+    max-width: 150px;
+    padding: 22px 16px;
+  }
+
+  .card-title {
+    font-size: 15px;
+  }
+
+  .card-label {
+    font-size: 12px;
+  }
+}
+

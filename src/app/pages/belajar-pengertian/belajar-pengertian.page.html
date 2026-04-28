@@ -1,0 +1,87 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/belajar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ topik.title }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="detail-container">
+    <!-- Header Card -->
+    <div class="header-card">
+      <div class="header-icon">
+        <ion-icon [name]="topik.icon"></ion-icon>
+      </div>
+      <h1>{{ topik.title }}</h1>
+      <p class="subtitle">{{ topik.description }}</p>
+    </div>
+
+    <!-- Content Sections -->
+    <div class="content-section">
+      <!-- Definisi -->
+      <div class="section-card">
+        <div class="section-header">
+          <ion-icon name="information-circle-outline" class="section-icon"></ion-icon>
+          <h2>Definisi</h2>
+        </div>
+        <div class="section-content">
+          {{ content.definisi }}
+        </div>
+      </div>
+
+      <!-- Makna -->
+      <div class="section-card">
+        <div class="section-header">
+          <ion-icon name="bulb-outline" class="section-icon"></ion-icon>
+          <h2>Makna Zakat</h2>
+        </div>
+        <div class="section-content">
+          <pre>{{ content.makna }}</pre>
+        </div>
+      </div>
+
+      <!-- Dasar Hukum -->
+      <div class="section-card">
+        <div class="section-header">
+          <ion-icon name="book-outline" class="section-icon"></ion-icon>
+          <h2>Dasar Hukum</h2>
+        </div>
+        <div class="section-content">
+          <pre>{{ content.dasar_hukum }}</pre>
+        </div>
+      </div>
+
+      <!-- Kewajiban -->
+      <div class="section-card">
+        <div class="section-header">
+          <ion-icon name="checkmark-circle-outline" class="section-icon"></ion-icon>
+          <h2>Kapan Zakat Wajib</h2>
+        </div>
+        <div class="section-content">
+          <pre>{{ content.kewajiban }}</pre>
+        </div>
+      </div>
+
+      <!-- Hikmah -->
+      <div class="section-card">
+        <div class="section-header">
+          <ion-icon name="heart-outline" class="section-icon"></ion-icon>
+          <h2>Hikmah Zakat</h2>
+        </div>
+        <div class="section-content">
+          <pre>{{ content.hikmah_zakat }}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="button-section">
+      <ion-button expand="block" fill="solid" color="success" (click)="goBack()">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+        Kembali ke Menu Belajar
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

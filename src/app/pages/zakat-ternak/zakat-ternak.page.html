@@ -1,0 +1,122 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/kalkulator" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Zakat Ternak</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="zakat-content">
+  <div class="content-container">
+    <!-- Header Section -->
+    <div class="header-section">
+      <h2>Hitung Zakat Ternak</h2>
+      <p>Hewan ternak yang mencapai nisab</p>
+    </div>
+
+    <!-- Livestock Type Selection -->
+    <div class="livestock-selection">
+      <div class="type-card" 
+        *ngFor="let type of types"
+        [class.active]="selectedType === type.id"
+        (click)="selectedType = type.id; updateSelectedType()">
+        <div class="type-icon">
+          <ion-icon [name]="type.icon"></ion-icon>
+        </div>
+        <div class="type-info">
+          <h3>{{ type.name }}</h3>
+          <p class="nisab-info">Nisab: {{ type.nisab }} ekor</p>
+        </div>
+        <ion-icon name="checkmark-circle" *ngIf="selectedType === type.id" class="check-icon"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-section">
+      <div class="form-group">
+        <label class="form-label">Jenis Ternak Terpilih</label>
+        <div class="selected-type-box">
+          <ion-icon [name]="selectedTypeData?.icon"></ion-icon>
+          <span>{{ selectedTypeData?.name }}</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Jumlah Ternak (ekor)</label>
+        <ion-input 
+          type="number" 
+          [(ngModel)]="jumlahTernak" 
+          placeholder="Masukkan jumlah ternak"
+          class="input-field">
+        </ion-input>
+        <p class="hint-text" *ngIf="selectedTypeData">Nisab minimal: {{ selectedTypeData.nisab }} ekor</p>
+      </div>
+
+      <button class="hitung-btn" (click)="hitungZakat()">
+        <ion-icon name="calculator-outline" slot="start"></ion-icon>
+        HITUNG ZAKAT
+      </button>
+    </div>
+
+    <!-- Result Section -->
+    <div *ngIf="hasilZakat" class="result-section">
+      <div class="result-card success">
+        <div class="result-header">
+          <ion-icon name="checkmark-circle"></ion-icon>
+          <h3>Hasil Perhitungan Zakat</h3>
+        </div>
+        <div class="result-content">
+          <p class="result-label">Zakat Ternak Anda:</p>
+          <p class="result-value">{{ hasilZakat }}</p>
+          <p class="result-detail">{{ hasilDetail }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nisab Table Section -->
+    <div class="nisab-section" *ngIf="selectedTypeData">
+      <div class="section-header">
+        <ion-icon name="list-outline"></ion-icon>
+        <h3>Tabel Nisab {{ selectedTypeData.name }}</h3>
+      </div>
+      
+      <div class="nisab-table">
+        <div class="table-header">
+          <div class="header-cell">Jumlah</div>
+          <div class="header-cell">Zakat</div>
+        </div>
+        
+        <div class="table-row" *ngFor="let range of selectedTypeData.ranges">
+          <div class="cell range-cell">
+            <span *ngIf="range.max">{{ range.min }} - {{ range.max }} ekor</span>
+            <span *ngIf="!range.max">{{ range.min }}+ ekor</span>
+          </div>
+          <div class="cell zakat-cell">
+            <span class="zakat-badge">{{ range.zakat }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Information Section -->
+    <div class="info-section">
+      <div class="info-card">
+        <div class="info-header">
+          <ion-icon name="information-circle"></ion-icon>
+          <h3>Informasi Penting</h3>
+        </div>
+        <div class="info-content">
+          <p><strong>Catatan:</strong></p>
+          <ul>
+            <li>Ternak harus sehat dan sempurna saat dikeluarkan zakatnya</li>
+            <li>Ternak harus dimiliki selama 1 tahun penuh (hijriah)</li>
+            <li>Untuk sapi/kerbau: Tabi' adalah anak usia 1 tahun, Musinnah adalah usia 2-4 tahun</li>
+            <li>Untuk unta: Bintu Makhadh usia 1-2 tahun, Bintu Labun usia 2-3 tahun</li>
+            <li>Konsultasikan dengan ulama setempat untuk perhitungan yang lebih detail</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

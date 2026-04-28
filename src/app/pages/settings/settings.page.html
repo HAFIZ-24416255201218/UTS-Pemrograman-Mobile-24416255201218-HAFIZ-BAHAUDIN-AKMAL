@@ -1,0 +1,37 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">{{ 'settings.title' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="settings-content">
+  <div class="content-container">
+    <div class="header-image">
+      <img src="assets/Pengaturan.png" alt="Pengaturan">
+    </div>
+    <!-- Menu Items -->
+    <div class="section">
+      <div class="section-header">
+        <ion-icon name="menu-outline"></ion-icon>
+        <h3>{{ 'settings.others' | translate }}</h3>
+      </div>
+
+      <div 
+        *ngFor="let item of menuItems"
+        class="menu-item"
+        (click)="handleMenuAction(item.action)"
+      >
+        <div class="item-left">
+          <ion-icon [name]="item.icon"></ion-icon>
+          <p>{{ item.titleKey | translate }}</p>
+        </div>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </div>
+    </div>
+
+  </div>
+</ion-content>
+

@@ -1,0 +1,127 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/kalkulator" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Zakat Fitrah</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="zakat-fitrah-content">
+  <div class="content-container">
+
+    <!-- Pilih Pilihan Pembayaran -->
+    <div class="card-section">
+      <h3 class="section-title">Pilih pilihan pembayaran</h3>
+      
+      <div class="payment-option">
+        <input 
+          type="radio" 
+          id="beras" 
+          name="payment" 
+          value="beras"
+          [checked]="paymentMethod === 'beras'"
+          (change)="selectPaymentMethod('beras')"
+          class="radio-input"
+        />
+        <label for="beras" class="payment-label">
+          <span class="radio-circle" [class.checked]="paymentMethod === 'beras'"></span>
+          Bayar dengan beras atau makanan pokok
+        </label>
+      </div>
+
+      <div class="payment-option">
+        <input 
+          type="radio" 
+          id="uang" 
+          name="payment" 
+          value="uang"
+          [checked]="paymentMethod === 'uang'"
+          (change)="selectPaymentMethod('uang')"
+          class="radio-input"
+        />
+        <label for="uang" class="payment-label">
+          <span class="radio-circle" [class.checked]="paymentMethod === 'uang'"></span>
+          Bayar dengan uang
+        </label>
+      </div>
+    </div>
+
+    <!-- Bayar dengan Beras -->
+    <div class="card-section" *ngIf="paymentMethod === 'beras'">
+      <h3 class="section-title">Bayar dengan beras atau makanan pokok</h3>
+
+      <div class="input-group">
+        <label class="input-label">Jumlah Orang</label>
+        <input 
+          type="number" 
+          class="form-input"
+          [(ngModel)]="jumlahOrang"
+          (change)="onJumlahOrangChange()"
+          placeholder="Masukkan jumlah orang"
+        />
+      </div>
+
+      <div class="info-text">
+        <small>Takaran: {{ TAKARAN_PER_ORANG }} kg per orang</small>
+      </div>
+    </div>
+
+    <!-- Bayar dengan Uang -->
+    <div class="card-section" *ngIf="paymentMethod === 'uang'">
+      <h3 class="section-title">Bayar dengan uang</h3>
+
+      <div class="input-group">
+        <label class="input-label">Jumlah Orang</label>
+        <input 
+          type="number" 
+          class="form-input"
+          [(ngModel)]="jumlahOrang"
+          (change)="onJumlahOrangChange()"
+          placeholder="Masukkan jumlah orang"
+        />
+      </div>
+
+      <div class="input-group">
+        <label class="input-label">Harga beras</label>
+        <input 
+          type="number" 
+          class="form-input"
+          [(ngModel)]="hargaBeras"
+          (change)="onHargaBerasChange()"
+          placeholder="Masukkan harga beras per kg"
+        />
+        <button class="cari-harga-btn" (click)="cariHargaBeras()">
+          Cari harga beras
+        </button>
+      </div>
+
+      <div class="info-text" *ngIf="jumlahOrang > 0 && hargaBeras > 0">
+        <small>Total beras: {{ jumlahOrang * TAKARAN_PER_ORANG }} kg</small>
+      </div>
+    </div>
+
+    <!-- Jumlah Zakat -->
+    <div class="card-section" *ngIf="paymentMethod !== null">
+      <h3 class="section-title">Jumlah Zakat</h3>
+      
+      <div class="zakat-amount">
+        <span class="amount-text" *ngIf="paymentMethod === 'beras'">
+          {{ totalBerasKg }} kg
+        </span>
+        <span class="amount-text" *ngIf="paymentMethod === 'uang'">
+          Rp. {{ jumlahZakatUang | number: '1.0-0' }}
+        </span>
+      </div>
+    </div>
+
+    <!-- HITUNG Button -->
+    <div class="button-section" *ngIf="paymentMethod !== null">
+      <button class="hitung-button" (click)="hitung()">
+        <ion-icon name="calculator-outline"></ion-icon>
+        HITUNG ZAKAT
+      </button>
+    </div>
+
+  </div>
+</ion-content>

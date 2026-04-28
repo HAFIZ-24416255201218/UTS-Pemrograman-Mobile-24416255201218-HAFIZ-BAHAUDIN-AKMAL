@@ -1,0 +1,115 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title class="ion-text-center">Harga Beras Terkini</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="modal-container">
+    <!-- Header Info -->
+    <div class="info-card">
+      <p class="info-title">Rata-rata Harga Beras (Grosir)</p>
+      <p class="info-subtitle">Sumber: Badan Pusat Statistik (BPS)</p>
+      <div class="large-price">{{ formatRupiah(averagePrice) }}/kg</div>
+    </div>
+
+    <!-- Data Container -->
+    <div class="data-container">
+      <!-- Harga Rata-rata -->
+      <div class="section" id="rata-rata-nasional">
+        <div class="section-header">
+          <div class="section-icon">
+            <ion-icon name="calculator-outline"></ion-icon>
+          </div>
+          <h3 class="section-title">Rata-rata Nasional</h3>
+          <div class="section-badge">Resmi</div>
+        </div>
+        <div 
+          class="price-item selected"
+          (click)="selectPrice(averagePrice)"
+        >
+          <div class="price-info">
+            <span class="price-label">Rata-rata Indonesia</span>
+            <span class="price-value">{{ formatRupiah(averagePrice) }}</span>
+          </div>
+          <span class="checkmark" *ngIf="selectedPrice === averagePrice">✓</span>
+        </div>
+      </div>
+
+      <!-- Data dari API -->
+      <div class="section" *ngIf="priceData.length > 0" id="data-bulanan">
+        <div class="section-header">
+          <div class="section-icon">
+            <ion-icon name="calendar-outline"></ion-icon>
+          </div>
+          <h3 class="section-title">Data Bulanan</h3>
+          <div class="section-badge">{{ priceData.length }} Data</div>
+        </div>
+        <div 
+          *ngFor="let item of priceData" 
+          class="price-item"
+          [class.selected]="selectedPrice === item.harga"
+          (click)="selectPrice(item.harga)"
+        >
+          <div class="price-info">
+            <div class="price-header">
+              <span class="price-label">{{ item.bulan }} {{ item.tahun }}</span>
+              <span class="price-value">{{ formatRupiah(item.harga) }}</span>
+            </div>
+            <span class="price-location" *ngIf="item.wilayah">{{ item.wilayah }}</span>
+          </div>
+          <span class="checkmark" *ngIf="selectedPrice === item.harga">✓</span>
+        </div>
+      </div>
+
+      <!-- Custom Price Section -->
+      <div class="section" id="harga-khusus">
+        <div class="section-header">
+          <div class="section-icon">
+            <ion-icon name="create-outline"></ion-icon>
+          </div>
+          <h3 class="section-title">Harga Khusus</h3>
+          <div class="section-badge">Manual</div>
+        </div>
+        <div *ngIf="!showCustomInput" class="custom-button">
+          <button ion-button expand="block" fill="outline" (click)="toggleCustomPrice()">
+            <ion-icon name="create-outline" slot="start"></ion-icon>
+            Masukkan Harga Manual
+          </button>
+        </div>
+        <div *ngIf="showCustomInput" class="custom-input-group">
+          <div class="input-wrapper">
+            <label>Harga per kg (Rp)</label>
+            <ion-input
+              type="number"
+              [(ngModel)]="customPrice"
+              placeholder="Masukkan harga beras"
+            ></ion-input>
+          </div>
+          <div class="button-group">
+            <button ion-button fill="outline" (click)="toggleCustomPrice()">
+              Batal
+            </button>
+            <button ion-button color="success" (click)="saveCustomPrice()">
+              Simpan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Box -->
+    <div class="info-box">
+      <p><strong>Catatan:</strong> Harga di atas adalah rata-rata harga di tingkat perdagangan besar (grosir). Anda dapat menyesuaikan dengan harga di wilayah Anda.</p>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button fill="clear" slot="start" (click)="cancel()">Batal</ion-button>
+    <ion-button color="success" slot="end" (click)="confirm()" [disabled]="!selectedPrice">
+      Gunakan Harga Ini
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

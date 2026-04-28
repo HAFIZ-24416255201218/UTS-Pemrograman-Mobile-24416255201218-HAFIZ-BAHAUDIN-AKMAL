@@ -1,0 +1,238 @@
+ion-content {
+--background: linear-gradient(135deg, #070707 0%, #00ddff 50%, #111312 100%) !important;
+--padding-top: 0;
+--padding-bottom: 0;
+position: relative;
+overflow: hidden;
+}
+
+.privacy-content {
+  --background: linear-gradient(135deg, #f5f7fa 0%, #e8f0f7 100%);
+  --padding-top: 16px;
+  --padding-bottom: 0;
+
+  .content-wrapper {
+    padding: 12px 20px calc(24px + env(safe-area-inset-bottom));
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .header-banner {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    margin-bottom: 24px;
+    margin-top: 20px;
+    box-shadow: 0 8px 24px rgba(34, 197, 94, 0.25);
+
+    .banner-icon {
+      font-size: 56px;
+      margin-bottom: 16px;
+
+      ion-icon {
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+      }
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+    }
+
+    p {
+      font-size: 15px;
+      margin: 0;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+  }
+
+  .disclaimer-card {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border-left: 4px solid #f59e0b;
+
+    ion-icon {
+      font-size: 24px;
+      color: #d97706;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #78350f;
+      margin: 0;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+  }
+
+  .policies-section {
+    margin-bottom: 32px;
+
+    .policy-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+
+      &:hover {
+        box-shadow: 0 8px 24px rgba(34, 197, 94, 0.15);
+        transform: translateY(-2px);
+      }
+
+      .card-header {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 16px;
+        align-items: flex-start;
+
+        .icon-wrapper {
+          flex-shrink: 0;
+          width: 48px;
+          height: 48px;
+          border-radius: 12px;
+          background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .policy-icon {
+            font-size: 28px;
+            color: #22c55e;
+          }
+        }
+
+        .header-text {
+          flex: 1;
+
+          h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin: 0;
+          }
+        }
+      }
+
+      .description {
+        font-size: 15px;
+        color: #4b5563;
+        line-height: 1.6;
+        margin-bottom: 16px;
+        margin: 0 0 16px 0;
+      }
+
+      .details-section {
+        .details-list {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+
+          li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.5;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+
+            ion-icon {
+              font-size: 20px;
+              color: #22c55e;
+              flex-shrink: 0;
+              margin-top: 2px;
+            }
+
+            span {
+              flex: 1;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .contact-section {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1f2937;
+      margin: 0 0 12px 0;
+    }
+
+    p {
+      font-size: 14px;
+      color: #6b7280;
+      margin: 0 0 16px 0;
+      line-height: 1.5;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+
+      .contact-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 14px;
+        transition: all 0.3s ease;
+
+        ion-icon {
+          font-size: 18px;
+        }
+
+        &.support-chat {
+          background: linear-gradient(135deg, #0f766e 0%, #0891b2 100%);
+          color: white;
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(8, 145, 178, 0.3);
+          }
+        }
+      }
+    }
+  }
+
+  .footer-text {
+    text-align: center;
+    padding: 20px;
+    color: #9ca3af;
+    font-size: 12px;
+
+    p {
+      margin: 0;
+    }
+  }
+}

@@ -1,0 +1,240 @@
+.zakat-content {
+  --background: #f5f7fa;
+  --padding: 0;
+}
+
+.content-container {
+  padding: 20px 15px 30px;
+}
+
+.header-section {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px 0;
+
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1f7a1f;
+    margin: 0 0 10px 0;
+  }
+
+  p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+  }
+}
+
+.form-section {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+  }
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  --color: #333 !important;
+  transition: all 0.3s ease;
+
+  &:focus {
+    border-color: #1f7a1f;
+    --color: #333 !important;
+  }
+}
+
+.info-box {
+  background: linear-gradient(135deg, rgba(31, 122, 31, 0.1), rgba(45, 156, 45, 0.1));
+  border-left: 4px solid #1f7a1f;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+
+  p {
+    font-size: 13px;
+    color: #333;
+    margin: 6px 0;
+
+    strong {
+      color: #1f7a1f;
+    }
+  }
+}
+
+.hitung-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #1f7a1f 0%, #2d9c2d 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(31, 122, 31, 0.25);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.result-section {
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-box {
+  background: linear-gradient(135deg, #1f7a1f 0%, #2d9c2d 100%);
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  color: #fff;
+}
+
+.result-label {
+  font-size: 14px;
+  opacity: 0.9;
+  margin: 0 0 8px 0;
+}
+
+.result-value {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.warning-box {
+  background: rgba(255, 193, 7, 0.1);
+  border-left: 4px solid #ffc107;
+  padding: 12px;
+  border-radius: 6px;
+
+  p {
+    font-size: 13px;
+    color: #856404;
+    margin: 0;
+  }
+}
+
+// Loading Card
+.loading-card {
+  border-left: 4px solid #2196f3;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.15);
+  border-radius: 8px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, rgba(33, 150, 243, 0.02) 0%, rgba(33, 150, 243, 0.05) 100%);
+
+  ion-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    gap: 12px;
+  }
+
+  ion-spinner {
+    color: #2196f3;
+  }
+
+  p {
+    margin: 0;
+    color: #2196f3;
+    font-weight: 500;
+    font-size: 14px;
+  }
+}
+
+// Error Card
+.error-card {
+  border-left: 4px solid #ff9800;
+  box-shadow: 0 2px 8px rgba(255, 152, 0, 0.15);
+  border-radius: 8px;
+  margin-bottom: 20px;
+
+  ion-card-content {
+    padding: 16px;
+  }
+
+  p {
+    margin: 0;
+    color: #e65100;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+// Price Info Card
+.price-info-card {
+  border-left: 4px solid #ff6f00;
+  box-shadow: 0 2px 8px rgba(255, 111, 0, 0.15);
+  border-radius: 8px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, rgba(255, 111, 0, 0.02) 0%, rgba(255, 111, 0, 0.05) 100%);
+
+  ion-card-header {
+    padding: 16px 16px 8px 16px;
+  }
+
+  ion-card-title {
+    color: #ff6f00;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  ion-card-content {
+    padding: 12px 16px 16px 16px;
+  }
+}
+
+// Price Item
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 111, 0, 0.1);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .price-label {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+  }
+
+  .price-value {
+    font-size: 14px;
+    color: #ff6f00;
+    font-weight: 700;
+  }
+}

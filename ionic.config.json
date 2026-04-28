@@ -1,0 +1,7 @@
+{
+  "name": "ZakatPintar",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

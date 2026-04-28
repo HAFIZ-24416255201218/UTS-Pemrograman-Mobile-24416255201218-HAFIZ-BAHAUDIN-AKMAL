@@ -1,0 +1,137 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/kalkulator"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Zakat Tabungan</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refreshPrice()" [disabled]="isLoadingPrice">
+        <ion-icon name="refresh"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="zakat-tabungan-content">
+  <div class="calculator-container">
+    <!-- Header Info -->
+    <div class="info-header">
+      <ion-icon name="wallet-outline"></ion-icon>
+      <h1>Kalkulator Zakat Tabungan</h1>
+      <p>Sesuai dengan nisab emas (85 gram)</p>
+    </div>
+
+    <!-- Loading Indicator -->
+    <ion-card *ngIf="isLoadingPrice" class="loading-card">
+      <ion-card-content>
+        <ion-spinner></ion-spinner>
+        <p>Mengambil harga dari logammulia.com...</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Error Message -->
+    <ion-card *ngIf="priceError" color="warning" class="error-card">
+      <ion-card-content>
+        <p>{{ priceError }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Price Info Card -->
+    <ion-card *ngIf="!isLoadingPrice && hargaEmas > 0" class="price-info-card">
+      <ion-card-header>
+        <ion-card-title>Harga Emas Realtime</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="price-item">
+          <span class="price-label">Harga per gram:</span>
+          <span class="price-value">Rp {{ formatRupiah(hargaEmas) }}</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Form Input -->
+    <div class="card input-card">
+      <h2>=== INPUT ===</h2>
+      
+      <div class="form-group">
+        <label for="tabungan">Jumlah Tabungan:</label>
+        <div class="input-wrapper">
+          <span class="currency">Rp</span>
+          <ion-input
+            id="tabungan"
+            type="number"
+            inputmode="decimal"
+            [(ngModel)]="tabungan"
+            placeholder="0"
+            (ngModelChange)="onInputChange()"
+          ></ion-input>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="hargaEmas">Harga Emas per Gram:</label>
+        <div class="input-wrapper">
+          <span class="currency">Rp</span>
+          <ion-input
+            id="hargaEmas"
+            type="number"
+            inputmode="decimal"
+            [(ngModel)]="hargaEmas"
+            placeholder="0"
+            (ngModelChange)="onInputChange()"
+          ></ion-input>
+        </div>
+      </div>
+
+      <ion-button expand="block" color="success" (click)="hitungZakat()" class="calculate-btn">
+        <ion-icon name="calculator-outline" slot="start"></ion-icon>
+        Hitung Zakat
+      </ion-button>
+    </div>
+
+    <!-- Output Results (SELALU DITAMPILKAN) -->
+    <div *ngIf="hasCalculated" class="card result-card">
+      <h2>--- HASIL PERHITUNGAN ---</h2>
+
+      <!-- Nisab Info -->
+      <div class="result-row">
+        <span class="label">Nisab (85 gram emas):</span>
+        <span class="value bold">Rp {{ formatRupiah(nisab) }}</span>
+      </div>
+
+      <!-- Total Tabungan -->
+      <div class="result-row">
+        <span class="label">Total Tabungan:</span>
+        <span class="value">Rp {{ formatRupiah(tabungan) }}</span>
+      </div>
+
+      <!-- Status (SELALU MUNCUL) -->
+      <div class="status-box" [class.wajib]="status === 'Wajib Zakat'" [class.tidak-wajib]="status === 'Tidak Wajib Zakat'">
+        <ion-icon [name]="status === 'Wajib Zakat' ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+        <span class="status-text">Status: {{ status }}</span>
+      </div>
+
+      <!-- Zakat Amount (SELALU DITAMPILKAN) -->
+      <div class="zakat-box">
+        <span class="label">Zakat yang harus dibayar:</span>
+        <span class="amount">Rp {{ formatRupiah(zakat) }}</span>
+      </div>
+
+      <!-- Info Box -->
+      <div class="info-box">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <div>
+          <p><strong>Catatan:</strong></p>
+          <p>Zakat dihitung 2.5% dari tabungan jika total tabungan mencapai nisab (85 gram emas).</p>
+          <p>Harga emas bisa disesuaikan sesuai pasar saat ini.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!hasCalculated" class="empty-state">
+      <ion-icon name="calculator-outline"></ion-icon>
+      <p>Masukkan jumlah tabungan dan harga emas untuk menghitung zakat tabungan</p>
+    </div>
+  </div>
+</ion-content>

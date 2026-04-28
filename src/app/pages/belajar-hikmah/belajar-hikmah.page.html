@@ -1,0 +1,42 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/belajar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ topik.title }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="detail-container">
+    <!-- Header Card -->
+    <div class="header-card">
+      <div class="header-icon">
+        <ion-icon [name]="topik.icon"></ion-icon>
+      </div>
+      <h1>{{ topik.title }}</h1>
+      <p class="subtitle">{{ topik.description }}</p>
+    </div>
+
+    <!-- Hikmah List -->
+    <div class="hikmah-list">
+      <div *ngFor="let kategori of hikmahList" class="hikmah-kategori">
+        <h3 class="kategori-title">{{ kategori.kategori }}</h3>
+        <ul class="hikmah-items">
+          <li *ngFor="let item of kategori.items" class="hikmah-item">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            <span>{{ item }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="button-section">
+      <ion-button expand="block" fill="solid" color="success" (click)="goBack()">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+        Kembali ke Menu Belajar
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

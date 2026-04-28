@@ -1,0 +1,183 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/kalkulator"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Zakat Emas & Perak</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refreshPrice()" [disabled]="isLoadingPrice">
+        <ion-icon name="refresh"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="zakat-emas-perak-content">
+  <div class="container">
+    <!-- Loading Indicator -->
+    <ion-card *ngIf="isLoadingPrice" class="loading-card">
+      <ion-card-content>
+        <ion-spinner></ion-spinner>
+        <p>Mengambil harga from logammulia.com...</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Error Message -->
+    <ion-card *ngIf="priceError" color="warning" class="error-card">
+      <ion-card-content>
+        <p>{{ priceError }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Price Display -->
+    <ion-card *ngIf="!isLoadingPrice && hargaEmasPerGram > 0" class="price-info-card">
+      <ion-card-header>
+        <ion-card-title>Harga Realtime dari Logam Mulia</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="price-item">
+          <span class="price-label">Emas per gram:</span>
+          <span class="price-value">Rp {{ formatRupiah(hargaEmasPerGram) }}</span>
+        </div>
+        <div class="price-item">
+          <span class="price-label">Perak per gram:</span>
+          <span class="price-value">Rp {{ formatRupiah(hargaPerakPerGram) }}</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Type Selector -->
+    <div class="type-selector">
+      <ion-segment [(ngModel)]="tipeLogam" (ionChange)="onInputChange()">
+        <ion-segment-button value="emas">
+          <ion-label>Emas</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="perak">
+          <ion-label>Perak</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <!-- Tab Emas -->
+    <div *ngIf="tipeLogam === 'emas'" class="content-tab">
+      <ion-card class="calculator-card">
+        <ion-card-content>
+          <!-- Input Berat Emas -->
+          <div class="form-group">
+            <ion-label position="floating">Berat Emas (gram)</ion-label>
+            <ion-input
+              type="number"
+              [(ngModel)]="beratEmas"
+              (ngModelChange)="onInputChange()"
+              placeholder="Masukkan berat emas"
+            ></ion-input>
+          </div>
+
+          <!-- Input Harga Emas per Gram -->
+          <div class="form-group">
+            <ion-label position="floating">Harga Emas per Gram (Rp)</ion-label>
+            <ion-input
+              type="number"
+              [(ngModel)]="hargaEmasPerGram"
+              (ngModelChange)="onInputChange()"
+              placeholder="Masukkan harga emas per gram"
+            ></ion-input>
+          </div>
+
+          <!-- Informasi Nisab -->
+          <div class="nisab-info">
+            <p><strong>Nisab Emas:</strong> {{ NISAB_EMAS }} gram</p>
+            <p class="nisab-desc">Zakat wajib dikeluarkan jika emas mencapai nisab ({{ NISAB_EMAS }}g)</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Hasil Zakat Emas -->
+      <ion-card class="result-card" *ngIf="hasCalculated">
+        <ion-card-content>
+          <div class="result-container">
+            <p class="result-label">Total Nilai Emas:</p>
+            <p class="result-value">Rp {{ formatRupiah(beratEmas * hargaEmasPerGram) }}</p>
+          </div>
+
+          <div class="result-container">
+            <p class="result-label">Nisab Emas:</p>
+            <p class="result-value">Rp {{ formatRupiah(NISAB_EMAS * hargaEmasPerGram) }}</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="result-container final">
+            <p class="result-label">Zakat yang Harus Dikeluarkan (2.5%):</p>
+            <p class="result-value">Rp {{ formatRupiah(hasilZakatEmas) }}</p>
+          </div>
+
+          <div class="status" [ngClass]="hasilZakatEmas > 0 ? 'wajib' : 'tidak-wajib'">
+            {{ hasilZakatEmas > 0 ? '✓ Wajib Zakat' : '✗ Tidak Wajib Zakat' }}
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Tab Perak -->
+    <div *ngIf="tipeLogam === 'perak'" class="content-tab">
+      <ion-card class="calculator-card">
+        <ion-card-content>
+          <!-- Input Berat Perak -->
+          <div class="form-group">
+            <ion-label position="floating">Berat Perak (gram)</ion-label>
+            <ion-input
+              type="number"
+              [(ngModel)]="beratPerak"
+              (ngModelChange)="onInputChange()"
+              placeholder="Masukkan berat perak"
+            ></ion-input>
+          </div>
+
+          <!-- Input Harga Perak per Gram -->
+          <div class="form-group">
+            <ion-label position="floating">Harga Perak per Gram (Rp)</ion-label>
+            <ion-input
+              type="number"
+              [(ngModel)]="hargaPerakPerGram"
+              (ngModelChange)="onInputChange()"
+              placeholder="Masukkan harga perak per gram"
+            ></ion-input>
+          </div>
+
+          <!-- Informasi Nisab -->
+          <div class="nisab-info">
+            <p><strong>Nisab Perak:</strong> {{ NISAB_PERAK }} gram</p>
+            <p class="nisab-desc">Zakat wajib dikeluarkan jika perak mencapai nisab ({{ NISAB_PERAK }}g)</p>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Hasil Zakat Perak -->
+      <ion-card class="result-card" *ngIf="hasCalculated">
+        <ion-card-content>
+          <div class="result-container">
+            <p class="result-label">Total Nilai Perak:</p>
+            <p class="result-value">Rp {{ formatRupiah(beratPerak * hargaPerakPerGram) }}</p>
+          </div>
+
+          <div class="result-container">
+            <p class="result-label">Nisab Perak:</p>
+            <p class="result-value">Rp {{ formatRupiah(NISAB_PERAK * hargaPerakPerGram) }}</p>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="result-container final">
+            <p class="result-label">Zakat yang Harus Dikeluarkan (2.5%):</p>
+            <p class="result-value">Rp {{ formatRupiah(hasilZakatPerak) }}</p>
+          </div>
+
+          <div class="status" [ngClass]="hasilZakatPerak > 0 ? 'wajib' : 'tidak-wajib'">
+            {{ hasilZakatPerak > 0 ? '✓ Wajib Zakat' : '✗ Tidak Wajib Zakat' }}
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

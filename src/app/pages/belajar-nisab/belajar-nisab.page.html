@@ -1,0 +1,59 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/belajar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ topik.title }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="detail-container">
+    <!-- Header Card -->
+    <div class="header-card">
+      <div class="header-icon">
+        <ion-icon [name]="topik.icon"></ion-icon>
+      </div>
+      <h1>{{ topik.title }}</h1>
+      <p class="subtitle">{{ topik.description }}</p>
+    </div>
+
+    <!-- Nisab Table -->
+    <div class="nisab-section">
+      <h2>Tabel Nisab Zakat</h2>
+      <div class="nisab-table">
+        <div *ngFor="let item of nisabList" class="nisab-row">
+          <div class="nisab-jenis">{{ item.jenis }}</div>
+          <div class="nisab-data">
+            <div class="nisab-amount">{{ item.nisab }}</div>
+            <div class="nisab-nilai">{{ item.nilai }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Haul Info -->
+    <div class="haul-section">
+      <div class="haul-card">
+        <h3><ion-icon name="time-outline"></ion-icon> Pengertian Haul</h3>
+        <p>{{ haulInfo.pengertian }}</p>
+      </div>
+      <div class="haul-card">
+        <h3><ion-icon name="calculator-outline"></ion-icon> Penghitungan Haul</h3>
+        <p>{{ haulInfo.penghitungan }}</p>
+      </div>
+      <div class="haul-card">
+        <h3><ion-icon name="alert-circle-outline"></ion-icon> Catatan Khusus</h3>
+        <p>{{ haulInfo.khusus }}</p>
+      </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="button-section">
+      <ion-button expand="block" fill="solid" color="success" (click)="goBack()">
+        <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+        Kembali ke Menu Belajar
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

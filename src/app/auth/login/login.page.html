@@ -1,0 +1,63 @@
+<ion-content [fullscreen]="true" class="login-content">
+  <div class="login-container">
+    <!-- Logo Section -->
+    <div class="logo-section">
+      <div class="logo-wrapper">
+       <ion-icon name="bonfire-outline" class="main-logo"></ion-icon>
+      </div>
+      <h1>Zakat Pintar</h1>
+      <p>Kelola Zakat Anda dengan Mudah</p>
+    </div>
+
+    <!-- Form Section -->
+    <form (ngSubmit)="onLogin()" class="login-form">
+      <!-- Email Input -->
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <div class="input-wrapper">
+          <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+          <ion-input 
+            [(ngModel)]="email" 
+            name="email" 
+            type="email" 
+            placeholder="masukkan email Anda"
+            class="form-input"
+          ></ion-input>
+        </div>
+      </div>
+
+      <!-- Password Input -->
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-wrapper">
+          <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+          <ion-input 
+            [(ngModel)]="password" 
+            name="password" 
+            [type]="showPassword ? 'text' : 'password'" 
+            placeholder="masukkan password"
+            class="form-input"
+          ></ion-input>
+          <ion-button 
+            fill="clear" 
+            (click)="togglePassword()"
+            class="eye-button"
+          >
+            <ion-icon [name]="showPassword ? 'eye-off' : 'eye'"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+
+      <!-- Login Button -->
+      <ion-button expand="block" class="login-button" type="submit">
+        <ion-icon name="arrow-forward-outline" slot="start"></ion-icon>
+        Masuk
+      </ion-button>
+    </form>
+
+    <!-- Sign Up Link -->
+    <div class="signup-section">
+      <p>Belum punya akun? <ion-router-link routerLink="/register" class="signup-link">Daftar di sini</ion-router-link></p>
+    </div>
+  </div>
+</ion-content>

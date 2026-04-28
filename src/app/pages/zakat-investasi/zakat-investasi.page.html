@@ -1,0 +1,84 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success" class="premium-header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/kalkulator" text="" class="back-btn"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center toolbar-title">Zakat Investasi</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="zakat-content">
+  <div class="content-container">
+    <!-- Header Section with Icon -->
+    <div class="header-section">
+      <div class="header-icon-wrapper">
+        <ion-icon name="trending-up-outline" class="header-icon"></ion-icon>
+      </div>
+      <h2>Hitung Zakat Investasi</h2>
+      <p>Saham, obligasi, reksa dana</p>
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-section">
+      <!-- Input Nilai Investasi -->
+      <div class="form-group">
+        <label class="form-label">
+          <ion-icon name="trending-up" class="input-icon"></ion-icon>
+          <span>Nilai Investasi (Rp)</span>
+        </label>
+        <div class="input-wrapper">
+          <span class="currency-prefix">Rp</span>
+          <ion-input 
+            type="number" 
+            [(ngModel)]="nilaiInvestasi" 
+            placeholder="0" 
+            class="input-field"
+            inputmode="numeric"
+          ></ion-input>
+        </div>
+      </div>
+
+      <!-- Formula Section -->
+      <div class="formula-box">
+        <div class="formula-header">
+          <ion-icon name="calculator-outline"></ion-icon>
+          <span>Rumus Perhitungan</span>
+        </div>
+        <div class="formula-content">
+          <p class="formula-text">Nilai Investasi × 2.5%</p>
+          <div class="formula-breakdown">
+            <div class="breakdown-item">
+              <span class="breakdown-label">Nisab Zakat Investasi</span>
+              <span class="breakdown-value">2.5%</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="breakdown-label">Persyaratan</span>
+              <span class="breakdown-value">≥ 1 Tahun</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculate Button -->
+      <button class="hitung-btn" (click)="hitungZakat()">
+        <ion-icon name="calculator"></ion-icon>
+        <span>HITUNG ZAKAT</span>
+      </button>
+    </div>
+
+    <!-- Result Section -->
+    <div *ngIf="hasilZakat > 0" class="result-section">
+      <div class="result-card">
+        <div class="result-header">
+          <ion-icon name="checkmark-circle-outline" class="result-icon"></ion-icon>
+          <h3>Hasil Perhitungan</h3>
+        </div>
+        <div class="result-box-main">
+          <p class="result-label">Zakat Investasi Anda</p>
+          <p class="result-value">Rp {{ hasilZakat | number:'1.0-0' }}</p>
+          <p class="result-info">Besaran zakat yang harus Anda keluarkan</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,42 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/settings" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Pusat Bantuan</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="help-content">
+  <div class="content-wrapper">
+    <!-- Header Section -->
+    <div class="help-header">
+      <div class="header-icon">
+        <ion-icon name="help-outline"></ion-icon>
+      </div>
+      <h1>Pusat Bantuan</h1>
+      <p>Temukan jawaban atas pertanyaan Anda di sini</p>
+    </div>
+
+    <!-- Contact Support Section -->
+    <div class="support-section">
+      <h2>Masih Memerlukan Bantuan?</h2>
+      <p>Hubungi tim dukungan kami untuk pertanyaan lebih lanjut</p>
+      
+      <div class="contact-options">
+        <div class="contact-card">
+          <div class="contact-icon support-chat">
+            <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+          </div>
+          <h3>Chat Dukungan</h3>
+          <p>Terhubung ke admin melalui kanal pesan resmi aplikasi.</p>
+          <button class="contact-btn" (click)="openSupportChat()">Buka Chat Dukungan</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-text">
+      <p>Versi Dukungan: 1.0.0</p>
+    </div>
+  </div>
+</ion-content>

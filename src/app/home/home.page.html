@@ -1,0 +1,92 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success" class="premium-toolbar">
+    <ion-title class="ion-text-center toolbar-title">
+      <div class="header-content">
+        <h1>ZAKAT PINTAR</h1>
+        <small>www.zakatpintar.com</small>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="home-content">
+  <!-- Greeting Banner -->
+  <div class="greeting-banner">
+    <div class="banner-content">
+      <div class="logo-greeting">
+        <svg viewBox="0 0 100 100" class="greeting-logo">
+          <!-- Crescent Moon -->
+          <path d="M 20 50 Q 25 30 40 30 Q 35 50 40 70 Q 25 70 20 50" fill="#1a9a4d" opacity="0.8"/>
+          <!-- Book -->
+          <path d="M 45 35 L 55 35 Q 58 35 58 38 L 58 62 Q 58 65 55 65 L 45 65 Q 42 65 42 62 L 42 38 Q 42 35 45 35" fill="#0f7938" stroke="#063418" stroke-width="1.5"/>
+          <line x1="50" y1="35" x2="50" y2="65" stroke="#063418" stroke-width="1"/>
+          <!-- Lamp -->
+          <circle cx="58" cy="32" r="3" fill="#1a9a4d"/>
+          <circle cx="65" cy="28" r="2.5" fill="#0f7938" opacity="0.7"/>
+          <circle cx="62" cy="22" r="2" fill="#1a9a4d" opacity="0.6"/>
+          <!-- Leaf -->
+          <path d="M 70 50 Q 75 45 78 50 Q 75 55 70 55 Q 72 52.5 70 50" fill="#1a9a4d"/>
+          <path d="M 68 58 Q 72 52 76 58 Q 72 62 68 60" fill="#0f7938" opacity="0.8"/>
+        </svg>
+      </div>  
+      <div class="greeting-text">
+        <h2>Assalamu'alaikum</h2>
+        <p>Selamat datang di ZakatPintar</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Grid -->
+  <div class="menu-wrapper">
+    <ion-grid class="menu-grid">
+      <ion-row>
+        <ion-col size="12" sizeSm="6" sizeMd="6" sizeLg="4" *ngFor="let item of menu; let i = index">
+          <div 
+            (click)="goTo(item.route)" 
+            class="menu-card"
+            [style.animation-delay]="i * 0.08 + 's'"
+          >
+            <div class="card-header">
+              <div class="icon-wrapper">
+                <img [src]="item.icon" [alt]="item.title" class="menu-icon" />
+              </div>
+            </div>
+            <div class="card-body">
+              <h2>{{ item.title }}</h2>
+              <p>{{ item.subtitle }}</p>
+            </div>
+            <div class="card-footer">
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+            </div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Footer -->
+  <div class="app-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>ZakatPintar</h3>
+        <p>Aplikasi Kalkulator Zakat Terpercaya</p>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-section">
+        <p class="footer-link">
+          <ion-icon name="mail-outline"></ion-icon>
+          www.rawrudin1@gmail.com
+        </p>
+        <p class="footer-link">
+          <ion-icon name="globe-outline"></ion-icon>
+          www.zakatpintar.com
+        </p>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ZakatPintar. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</ion-content>
+

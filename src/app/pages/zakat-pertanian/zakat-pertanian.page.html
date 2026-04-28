@@ -1,0 +1,208 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/kalkulator" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Zakat Pertanian</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="zakat-content">
+  <div class="content-container">
+    <!-- Header Section -->
+    <div class="header-section">
+      <ion-icon name="leaf" class="header-icon"></ion-icon>
+      <h2>Kalkulator Zakat Pertanian</h2>
+      <p>Hasil panen dari lahan pertanian</p>
+    </div>
+
+    <!-- Ketentuan Zakat Pertanian -->
+    <div class="info-section">
+      <h3 class="section-title">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        Ketentuan Zakat Pertanian
+      </h3>
+      
+      <!-- Nisab Card -->
+      <div class="ketentuan-card nisab-card">
+        <div class="card-icon">
+          <ion-icon name="calculator-outline"></ion-icon>
+        </div>
+        <div class="card-content">
+          <h4>Nisab</h4>
+          <div class="nisab-info">
+            <p class="nisab-amount">5 Wasaq</p>
+            <p class="nisab-detail">= 653 kg gabah</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kadar Zakat Cards -->
+      <div class="kadar-section">
+        <div class="kadar-card">
+          <div class="kadar-icon" style="background: linear-gradient(135deg, #4caf50, #66bb6a)">
+            <ion-icon name="water-outline"></ion-icon>
+          </div>
+          <div class="kadar-content">
+            <h5>Tadah Hujan</h5>
+            <div class="kadar-value">10%</div>
+            <p class="kadar-desc">Irigasi Alami</p>
+          </div>
+        </div>
+
+        <div class="kadar-card">
+          <div class="kadar-icon" style="background: linear-gradient(135deg, #2196f3, #42a5f5)">
+            <ion-icon name="construct-outline"></ion-icon>
+          </div>
+          <div class="kadar-content">
+            <h5>Irigasi Buatan</h5>
+            <div class="kadar-value">5%</div>
+            <p class="kadar-desc">Beli Air</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Form Section -->
+    <div class="form-section">
+      <h3 class="section-title">
+        <ion-icon name="create-outline"></ion-icon>
+        Input Data Pertanian
+      </h3>
+
+      <!-- Hasil Panen Input -->
+      <div class="form-group">
+        <label>Hasil Panen (kg)</label>
+        <div class="input-wrapper">
+          <ion-input 
+            type="number" 
+            [(ngModel)]="hasilPanen" 
+            (ngModelChange)="hasCalculated = false"
+            placeholder="Masukkan hasil panen" 
+            class="input-field"
+          ></ion-input>
+          <span class="input-unit">kg</span>
+        </div>
+        <div *ngIf="hasilPanen > 0" [ngClass]="isNisabMet() ? 'nisab-status valid' : 'nisab-status invalid'">
+          {{ getNisabKeterangan() }}
+        </div>
+      </div>
+
+      <!-- Jenis Pengairan Selection -->
+      <div class="form-group">
+        <label>Jenis Pengairan</label>
+        <button 
+          class="type-card" 
+          [class.active]="jenisIrigasi === 'hujan'"
+          (click)="jenisIrigasi = 'hujan'; hasCalculated = false"
+        >
+          <div class="card-header">
+            <ion-icon name="water-outline" class="icon-large"></ion-icon>
+            <span>Tadah Hujan</span>
+          </div>
+          <div class="card-details">
+            <span class="badge">10%</span>
+            <p>Irigasi Alami</p>
+          </div>
+        </button>
+
+        <button 
+          class="type-card" 
+          [class.active]="jenisIrigasi === 'irigasi'"
+          (click)="jenisIrigasi = 'irigasi'; hasCalculated = false"
+        >
+          <div class="card-header">
+            <ion-icon name="construct-outline" class="icon-large"></ion-icon>
+            <span>Irigasi Buatan</span>
+          </div>
+          <div class="card-details">
+            <span class="badge">5%</span>
+            <p>Beli Air</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Calculate Button -->
+      <ion-button 
+        expand="block" 
+        color="success" 
+        (click)="hitungZakat()" 
+        class="hitung-btn"
+        [disabled]="!isNisabMet() && hasilPanen > 0"
+      >
+        <ion-icon name="calculator-outline" slot="start"></ion-icon>
+        HITUNG ZAKAT
+      </ion-button>
+      
+      <div *ngIf="!isNisabMet() && hasilPanen > 0" class="nisab-warning">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <p>Hasil panen belum mencapai nisab. Zakat baru wajib jika mencapai {{NISAB_PERTANIAN}} kg.</p>
+      </div>
+    </div>
+
+    <!-- Hasil Perhitungan -->
+    <div *ngIf="hasCalculated" class="result-section" [@slideIn]>
+      <h3 class="section-title">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        Hasil Perhitungan
+      </h3>
+
+      <!-- Status Wajib Zakat -->
+      <div class="status-box wajib" *ngIf="isNisabMet()">
+        <ion-icon name="checkmark-circle"></ion-icon>
+        <div>
+          <p class="status-label">Status Zakat</p>
+          <p class="status-value">✓ Wajib Dikeluarkan 2.5%</p>
+        </div>
+      </div>
+
+      <!-- Detail Perhitungan -->
+      <div class="calculation-card">
+        <div class="calc-item">
+          <span class="label">Hasil Panen:</span>
+          <span class="value">{{ formatNumber(hasilPanen) }} kg</span>
+        </div>
+        <div class="divider"></div>
+        <div class="calc-item">
+          <span class="label">Jenis Pengairan:</span>
+          <span class="value">
+            {{ jenisIrigasi === 'hujan' ? 'Tadah Hujan (10%)' : 'Irigasi Buatan (5%)' }}
+          </span>
+        </div>
+        <div class="divider"></div>
+        <div class="calc-item">
+          <span class="label">Kadar Zakat:</span>
+          <span class="value">{{ getKadarZakat() }}%</span>
+        </div>
+        <div class="divider"></div>
+        <div class="calc-item formula">
+          <span class="formula-text">
+            {{ formatNumber(hasilPanen) }} kg × {{ getKadarZakat() }}% = 
+            <span class="highlight">{{ formatNumber(hasilZakat) }} kg</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Hasil Zakat Box -->
+      <div class="result-box">
+        <p class="result-label">Zakat Pertanian yang Harus Dikeluarkan</p>
+        <p class="result-value">{{ formatNumber(hasilZakat) }} kg</p>
+      </div>
+
+      <!-- Info Box -->
+      <div class="info-box">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <div>
+          <p><strong>Catatan:</strong></p>
+          <p>Zakat pertanian dihitung dari hasil panen yang telah mencapai nisab. Kadar zakat berbeda tergantung jenis pengairan yang digunakan.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!hasCalculated && hasilPanen <= 0" class="empty-state">
+      <ion-icon name="leaf-outline"></ion-icon>
+      <p>Masukkan hasil panen untuk menghitung zakat pertanian</p>
+    </div>
+  </div>
+</ion-content>

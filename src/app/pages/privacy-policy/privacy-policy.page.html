@@ -1,0 +1,68 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/settings" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Kebijakan Privasi</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="privacy-content">
+  <div class="content-wrapper">
+    <!-- Header Section -->
+    <div class="header-banner">
+      <div class="banner-icon">
+        <ion-icon name="shield-outline"></ion-icon>
+      </div>
+      <h1>Kebijakan Privasi</h1>
+      <p>Privasi dan keamanan data Anda adalah prioritas utama kami</p>
+    </div>
+
+    <!-- Disclaimer Card -->
+    <div class="disclaimer-card">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <p>Kebijakan privasi ini berlaku untuk semua pengguna aplikasi ZakatPintar. Kami dapat memperbarui kebijakan ini kapan saja tanpa pemberitahuan sebelumnya.</p>
+    </div>
+
+    <!-- Policies Section -->
+    <div class="policies-section">
+      <div *ngFor="let policy of policies" class="policy-card">
+        <div class="card-header">
+          <div class="icon-wrapper">
+            <ion-icon [name]="policy.icon" class="policy-icon"></ion-icon>
+          </div>
+          <div class="header-text">
+            <h2>{{ policy.title }}</h2>
+          </div>
+        </div>
+
+        <p class="description">{{ policy.description }}</p>
+
+        <div class="details-section">
+          <ul class="details-list">
+            <li *ngFor="let detail of policy.details">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              <span>{{ detail }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="contact-section">
+      <h2>Pertanyaan Tentang Privasi?</h2>
+      <p>Jika Anda memiliki pertanyaan tentang kebijakan privasi kami, silakan hubungi kami:</p>
+      <div class="contact-buttons">
+        <button class="contact-btn support-chat" (click)="openSupportChat()">
+          <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+          <span>Hubungi Tim Dukungan</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-text">
+      <p>Terakhir diperbarui: 2026</p>
+    </div>
+  </div>
+</ion-content>

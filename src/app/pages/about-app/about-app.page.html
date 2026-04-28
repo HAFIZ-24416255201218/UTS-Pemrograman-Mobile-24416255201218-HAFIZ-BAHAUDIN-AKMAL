@@ -1,0 +1,68 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/settings" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Tentang Aplikasi</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="about-content">
+  <div class="content-wrapper">
+    <!-- App Header Card -->
+    <div class="app-header-card">
+      <div class="app-icon-container">
+        <ion-icon name="leaf-outline" class="app-icon"></ion-icon>
+      </div>
+      <h1 class="app-name">{{ appInfo.name }}</h1>
+      <p class="app-version">Versi {{ appInfo.version }}</p>
+      <p class="release-date">Rilis: {{ appInfo.releaseDate }}</p>
+    </div>
+
+    <!-- Description Card -->
+    <div class="description-card">
+      <div class="card-header">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <h2>Tentang Aplikasi</h2>
+      </div>
+      <p class="description-text">{{ appInfo.description }}</p>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section">
+      <h2 class="section-title">Fitur Utama</h2>
+
+      <div class="features-grid">
+        <div *ngFor="let feature of features" class="feature-card">
+          <div class="feature-icon-wrapper">
+            <ion-icon [name]="feature.icon" class="feature-icon"></ion-icon>
+          </div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benefits Section -->
+    <div class="benefits-section">
+      <h2 class="section-title">Keunggulan Aplikasi</h2>
+      <div class="benefits-list">
+        <div *ngFor="let benefit of benefits" class="benefit-item">
+          <div class="benefit-icon">
+            <ion-icon [name]="benefit.icon"></ion-icon>
+          </div>
+          <div class="benefit-content">
+            <h3>{{ benefit.title }}</h3>
+            <p>{{ benefit.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Info -->
+    <div class="footer-info">
+      <p>Dikembangkan dengan sepenuh hati untuk memudahkan ibadah Anda</p>
+      <p class="copyright">&copy; 2026 ZakatPintar. All Rights Reserved.</p>
+    </div>
+  </div>
+</ion-content>

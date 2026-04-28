@@ -1,0 +1,52 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Tata Cara</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="tata-cara-content">
+  <div class="content-container">
+    <div class="header-image">
+      <img src="assets/TATACARA.png" alt="Tata Cara">
+    </div>
+    <div class="header-section">
+      <h2>Tata Cara Zakat</h2>
+      <p>Panduan langkah demi langkah mengeluarkan zakat</p>
+    </div>
+
+    <div class="tata-cara-list">
+      <div 
+        *ngFor="let item of tataCara"
+        class="tata-cara-item"
+        [class.expanded]="isExpanded(item.id)"
+      >
+        <div 
+          class="item-header"
+          (click)="toggleExpand(item.id)"
+        >
+          <div class="header-content">
+            <ion-icon [name]="item.icon" class="item-icon"></ion-icon>
+            <h3 class="item-title">{{ item.title }}</h3>
+          </div>
+          <ion-icon 
+            [name]="isExpanded(item.id) ? 'chevron-up-outline' : 'chevron-down-outline'"
+            class="chevron-icon"
+          ></ion-icon>
+        </div>
+
+        <div *ngIf="isExpanded(item.id)" class="item-steps">
+          <div 
+            *ngFor="let step of item.steps"
+            class="step"
+          >
+            <div class="step-number">{{ step.step }}</div>
+            <p class="step-description">{{ step.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

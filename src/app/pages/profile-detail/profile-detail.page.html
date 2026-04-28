@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/settings" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detail Profil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="profile-detail-content">
+  <div class="content-container">
+    <!-- Profile Avatar -->
+    <div class="avatar-section" *ngIf="profileData">
+      <div class="avatar">
+        <ion-icon name="person-circle"></ion-icon>
+      </div>
+      <h2>{{ profileData.fullName }}</h2>
+      <p class="subtitle">{{ profileData.email }}</p>
+    </div>
+
+    <!-- Profile Information -->
+    <div class="section">
+      <div class="info-card" *ngIf="profileData">
+        <div class="info-item">
+          <p class="label">Nama Lengkap</p>
+          <p class="value">{{ profileData.fullName }}</p>
+        </div>
+        <div class="divider"></div>
+
+        <div class="info-item">
+          <p class="label">Email</p>
+          <p class="value">{{ profileData.email }}</p>
+        </div>
+      </div>
+
+      <ion-button
+        class="edit-btn"
+        color="success"
+        fill="solid"
+        expand="block"
+        (click)="goToEditProfile()"
+      >
+        <ion-icon name="pencil-outline" slot="start"></ion-icon>
+        <span>Edit Profil</span>
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
+

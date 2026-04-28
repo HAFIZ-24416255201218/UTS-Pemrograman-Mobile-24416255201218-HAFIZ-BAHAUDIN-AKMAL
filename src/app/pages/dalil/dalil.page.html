@@ -1,0 +1,70 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">Dalil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="dalil-content">
+  <div class="content-container">
+    <div class="header-image">
+      <img src="assets/dalil.png" alt="Dalil">
+    </div>
+    <div class="header-section">
+      <h2>Dalil Al-Quran & Hadits</h2>
+      <p>Rujukan ayat dan hadits tentang zakat</p>
+    </div>
+
+    <div class="filter-buttons">
+      <button 
+        *ngFor="let category of categories"
+        class="filter-btn"
+        [class.active]="isSelected(category)"
+        (click)="filterByCategory(category)"
+      >
+        {{ category }}
+      </button>
+    </div>
+
+    <div class="dalil-list">
+      <div 
+        *ngFor="let dalil of getFilteredDalil()"
+        class="dalil-card"
+      >
+        <div class="dalil-header">
+          <div class="header-info">
+            <h3 class="dalil-title">{{ dalil.title }}</h3>
+            <div class="category-badge">
+              <span class="category-text">{{ dalil.category }}</span>
+            </div>
+          </div>
+          <div 
+            class="source-badge"
+            [class.hadits]="dalil.hadits"
+          >
+            <ion-icon [name]="dalil.hadits ? 'book-outline' : 'text-outline'"></ion-icon>
+          </div>
+        </div>
+
+        <div class="dalil-source">
+          <strong>{{ dalil.source }}</strong>
+        </div>
+
+        <div class="dalil-arabic" *ngIf="dalil.arabicText">
+          <p class="arabic-text">{{ dalil.arabicText }}</p>
+        </div>
+
+        <div class="dalil-text">
+          <p>{{ dalil.text }}</p>
+        </div>
+      </div>
+
+      <div *ngIf="getFilteredDalil().length === 0" class="empty-state">
+        <ion-icon name="search-outline"></ion-icon>
+        <p>Tidak ada dalil untuk kategori ini</p>
+      </div>
+    </div>
+  </div>
+</ion-content>
